@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_HTML = ROOT / "cv" / "index.html"
 PUBLIC_PDF = ROOT / "cv" / "kathryn-hopkins-data-scientist.pdf"
-PRIVATE_CV_DIR = ROOT.parents[2] / "KH CVs"
+PRIVATE_CV_DIR = Path.home() / "OneDrive - Salutem LD TopCo Limited" / "Personal" / "KH CVs"
 SOURCE_DOCX = PRIVATE_CV_DIR / "Kathryn Hopkins - Data Scientist.docx"
 PRIVATE_PDF = PRIVATE_CV_DIR / "Kathryn Hopkins - Data Scientist.pdf"
 WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -48,7 +48,7 @@ def render_pdf(fitz, source, destination, title):
 def pdf_source(source):
     source = re.sub(r'<header class="shell cv-header">.*?</header>', "", source, flags=re.DOTALL)
     source = re.sub(r'<footer class="cv-footer">.*?</footer>', "", source, flags=re.DOTALL)
-    source = source.replace("</head>", "<style>h1 { font-size: 40px; } .strapline { font-size: 13px; white-space: nowrap; }</style></head>", 1)
+    source = source.replace("</head>", "<style>h1 { font-size: 40px; } .strapline { font-size: 13px; white-space: nowrap; } .profile-copy { font-size: 11px; line-height: 1.5; } ul { line-height: 1.5; } .skills-list, .education-list { line-height: 1.45; } #skills-title { page-break-before: always; }</style></head>", 1)
     return source
 
 
