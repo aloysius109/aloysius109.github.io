@@ -48,7 +48,7 @@ def render_pdf(fitz, source, destination, title):
 def pdf_source(source):
     source = re.sub(r'<header class="shell cv-header">.*?</header>', "", source, flags=re.DOTALL)
     source = re.sub(r'<footer class="cv-footer">.*?</footer>', "", source, flags=re.DOTALL)
-    source = source.replace("</head>", "<style>h1 { font-size: 40px; } .strapline { font-size: 13px; white-space: nowrap; } .profile-copy { font-size: 11px; line-height: 1.5; } ul { line-height: 1.5; } .skills-list, .education-list { line-height: 1.45; } #skills-title { page-break-before: always; }</style></head>", 1)
+    source = source.replace("</head>", "<style>h1 { font-size: 40px; } .strapline { font-size: 13px; white-space: nowrap; } .profile-copy { font-size: 11px; line-height: 1.5; } ul { line-height: 1.45; } .skills-list, .education-list { line-height: 1.45; } #education-title { page-break-before: always; }</style></head>", 1)
     return source
 
 
