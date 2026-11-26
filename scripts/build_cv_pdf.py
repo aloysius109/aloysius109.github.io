@@ -14,6 +14,7 @@ PUBLIC_PDF = ROOT / "cv" / "kathryn-hopkins-data-scientist.pdf"
 PRIVATE_CV_DIR = Path.home() / "OneDrive - Salutem LD TopCo Limited" / "Personal" / "KH CVs"
 SOURCE_DOCX = PRIVATE_CV_DIR / "Kathryn Hopkins - Data Scientist.docx"
 PRIVATE_PDF = PRIVATE_CV_DIR / "Kathryn Hopkins - Data Scientist.pdf"
+TOOLS_DIR = ROOT.parents[1] / "Other" / "Python" / "CV Review" / ".tools"
 WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 EMAIL_RE = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.IGNORECASE)
 PHONE_RE = re.compile(r"(?<!\d)(?:\+44\s*(?:\(0\)\s*)?|0)(?:[\s().-]*\d){9,10}(?!\d)")
@@ -53,7 +54,9 @@ def pdf_source(source):
 
 
 def main():
-    sys.path.insert(0, str(ROOT.parent / "CV Review" / ".tools"))
+    if not TOOLS_DIR.is_dir():
+        raise FileNotFoundError(f"PDF tools folder not found: {TOOLS_DIR}")
+    sys.path.insert(0, str(TOOLS_DIR))
     import pymupdf as fitz
 
     public_html = PUBLIC_HTML.read_text(encoding="utf-8")
