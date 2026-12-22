@@ -10,6 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_HTML = ROOT / "cv" / "index.html"
+ICON_SVG = ROOT / "cv" / "kathryn-hopkins-icon.svg"
 PUBLIC_PDF = ROOT / "cv" / "kathryn-hopkins-data-scientist.pdf"
 PRIVATE_CV_DIR = Path.home() / "OneDrive - Salutem LD TopCo Limited" / "Personal" / "KH CVs"
 SOURCE_DOCX = PRIVATE_CV_DIR / "Kathryn Hopkins - Data Scientist.docx"
@@ -38,6 +39,8 @@ def render_pdf(fitz, source, destination, title):
     for index, page in enumerate(pdf):
         page.insert_text((43, paper.height - 24), "Kathryn Hopkins · Data Scientist", fontsize=8, color=(.33, .4, .43))
         page.insert_text((paper.width - 54, paper.height - 24), str(index + 1), fontsize=8, color=(.33, .4, .43))
+    icon = fitz.open("pdf", fitz.open(ICON_SVG).convert_to_pdf())
+    pdf[0].show_pdf_page(fitz.Rect(486, 42, 552, 108), icon, 0)
     pdf.set_metadata({"title": title, "author": "Kathryn Hopkins"})
     pdf.save(destination)
     text = "\n".join(page.get_text() for page in pdf)
@@ -49,6 +52,7 @@ def render_pdf(fitz, source, destination, title):
 def pdf_source(source):
     source = re.sub(r'<header class="shell cv-header">.*?</header>', "", source, flags=re.DOTALL)
     source = re.sub(r'<footer class="cv-footer">.*?</footer>', "", source, flags=re.DOTALL)
+    source = re.sub(r'\s*<img class="cv-icon"[^>]*>', "", source)
     source = source.replace("</head>", "<style>h1 { font-size: 40px; } .strapline { font-size: 13px; white-space: nowrap; } .profile-copy { font-size: 11px; line-height: 1.5; } ul { line-height: 1.45; } .skills-list, .education-list { line-height: 1.45; } #education-title { page-break-before: always; }</style></head>", 1)
     return source
 

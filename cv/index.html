@@ -57,6 +57,7 @@
     .cv-intro { padding-bottom: 30px; border-bottom: 1px solid var(--line); }
     .eyebrow { margin: 0 0 13px; color: var(--pink); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { margin: 0; font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -.07em; }
+    .cv-icon { float: right; width: 112px; height: 112px; margin: -12px 0 8px 20px; }
     .strapline { max-width: 760px; margin: 16px 0 14px; color: var(--green); font-size: 14px; font-weight: 700; line-height: 1.7; }
     .cv-contact { margin: 0; color: var(--muted); font-size: 11px; }
     .cv-contact a { text-underline-offset: 3px; }
@@ -89,6 +90,7 @@
       .cv-main { padding-block: 38px 54px; }
       .cv-section { grid-template-columns: 1fr; gap: 13px; }
       h1 { font-size: 42px; }
+      .cv-icon { width: 76px; height: 76px; margin: -8px 0 6px 12px; }
       .role-heading { display: block; }
       .date { display: block; margin-top: 3px; }
     }
@@ -161,6 +163,7 @@
   </header>
   <main class="shell cv-main">
     <header class="cv-intro">
+      <img class="cv-icon" src="kathryn-hopkins-icon.svg" width="112" height="112" alt="Illustrated icon of Kathryn Hopkins">
       <p class="eyebrow">Curriculum vitae</p>
       <h1>Kathryn Hopkins, PhD</h1>
       <p class="strapline">Data Scientist | Statistical Evaluation | Predictive Modelling | Data Visualisation</p>
@@ -170,7 +173,7 @@
 
     <section class="cv-section" aria-labelledby="profile-title">
       <h2 id="profile-title">Profile</h2>
-      <p class="profile-copy">Senior data and analytics professional with experience leading teams, developing enterprise data platforms, delivering accurate and detailed evidence for operational and policy decisions, and building predictive models and visualisations. Currently Head of Business Intelligence at Salutem Care and Education, a leading provider of care for people with disabilities and education at regulated special schools, leading development of an Azure-hosted Databricks enterprise data lakehouse to strengthen data visibility, governance and self-service analytics. Previous roles across the Home Office, NHS Digital, HMRC and the Ministry of Justice combine analytical leadership with hands-on expertise in impact evaluation, predictive modelling and performance reporting, including evidence that ended the £20m Sex Offender Treatment Programme. Communicates complex findings clearly to technical, operational and senior stakeholders. Publishes independent data reports built in Python and Quarto from public data only (<a href="#work-title">selected publications</a>).</p>
+      <p class="profile-copy">Senior data and analytics professional with experience leading teams, developing enterprise data platforms, delivering accurate and detailed evidence for operational and policy decisions, and building predictive models and visualisations. Currently Head of Business Intelligence at Salutem Care and Education, a leading provider of care for people with disabilities and education at regulated special schools, leading development of an Azure-hosted Databricks enterprise Data Lakehouse that brings care, education, finance, HR and regulatory data into one governed, self-service platform. Previous roles across the Home Office, NHS Digital, HMRC and the Ministry of Justice combine analytical leadership with hands-on expertise in impact evaluation, predictive modelling and performance reporting, including evidence that ended the £20m Sex Offender Treatment Programme. Communicates complex findings clearly to technical, operational and senior stakeholders. Publishes independent data reports built in Python and Quarto from public data only (<a href="#work-title">selected publications</a>).</p>
     </section>
 
     <section class="cv-section" aria-labelledby="expertise-title">
@@ -186,11 +189,14 @@
         <article class="role">
           <div class="role-heading"><div><h3>Head of Business Intelligence</h3><p class="employer">Salutem Care and Education · Windsor, UK / remote</p></div><span class="date">July 2024–present</span></div>
           <ul>
-            <li>Lead a team of four in Azure DevOps to build an Azure-hosted Databricks lakehouse and governed operational model, with automated AI agents for reliable self-service access.</li>
-            <li>Reviewed the legacy Power BI estate (19 workspaces, 170 reports, 140 models) and rebuilt reporting from the ground up in the lakehouse on Databricks AI/BI, at a large cost saving.</li>
-            <li>Join seven business systems with government data and CQC and Ofsted APIs in a daily-refreshed model, linking people, locations and services for daily and historical business-wide insight.</li>
-            <li>Analyse and visualise care-home and school acquisitions, and prepare the lakehouse to onboard each acquired service.</li>
-            <li>Build UK GDPR and data-minimisation safeguards for sensitive records; automate data alerts and set reporting and visualisation standards.</li>
+            <li>Lead a team of four building an Azure-hosted Databricks Data Lakehouse; own seven of its eleven delivery plans and helped make more than 80 architecture decisions.</li>
+            <li>Join 11 business systems with data from six public bodies, including CQC and Ofsted, in a daily-refreshed model linking people, locations and services.</li>
+            <li>Reviewed the legacy Power BI estate (19 workspaces, 170 reports, 140 models) and led the rebuild in Databricks AI/BI, at a large cost saving: 42 dashboards and four natural-language AI agents, now in user testing.</li>
+            <li>Benchmark inspection ratings from four regulators against comparable providers.</li>
+            <li>Introduced web apps replacing spreadsheets and manual diagrams for finance, care-hours returns and the organisation’s structure.</li>
+            <li>Analyse and visualise care-home and school acquisitions, and prepare the Data Lakehouse to onboard each acquired service.</li>
+            <li>Build UK GDPR safeguards, quality checks and record matching for sensitive data.</li>
+            <li>Designed a shared visual identity for dashboards and apps: branded colour themes by business area, over 100 matching icons and reusable templates.</li>
           </ul>
         </article>
         <article class="role">
@@ -265,7 +271,7 @@
     <section class="cv-section" id="skills-section" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
       <div class="skills-list">
-        <p><strong>Data platforms &amp; engineering:</strong> Azure, Databricks, Azure Data Factory, ETL pipelines, automation, data warehousing, Medallion architecture, Unity Catalog, Azure DevOps, GitHub Actions and Jira.</p>
+        <p><strong>Data platforms &amp; engineering:</strong> Azure, Databricks (Unity Catalog, metric views, Genie, Databricks Apps), Azure Data Factory, ETL pipelines, automation, data warehousing, Medallion architecture, dimensional modelling, data-quality testing, CI/CD, Azure DevOps, GitHub Actions and Jira.</p>
         <p><strong>Data sourcing:</strong> Web scraping, REST APIs, SQL databases and cloud storage (Google Cloud Storage, AWS S3).</p>
         <p><strong>Programming &amp; reporting:</strong> Python, R, SQL, Quarto, Excel, VBA, Power Query (M), DAX, SAS, Stata and SPSS.</p>
         <p><strong>Visualisation:</strong> Python’s Matplotlib, Seaborn, Plotly, Dash, Bokeh, Altair, Geoplotlib and R’s ggplot. Dashboards: Databricks AI/BI, Jupyter Notebook, Tableau, Power BI and bespoke Excel.</p>
